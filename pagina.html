@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La estantería de Iris</title>
+<meta name="claude:search" content="Diario de lectura personal en español. Guarda libros pendientes, en curso, leídos y abandonados, con puntuación, reseña, citas y páginas. Dibuja los libros como lomos en una estantería e incluye una zona para salir del bloqueo lector con sesiones cortas y un selector de próxima lectura. Parecido a un Goodreads privado, en verde y negro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a6dcae,#0a0f0c);--top:light-dark(#0c1210,#0f3d26);--tt:light-dark(#b9efc1,#d9f7de);--ink:light-dark(#0c1210,#e2f3e5);--mute:light-dark(#3d5545,#9dbba5);--sheet:light-dark(#fff,#17211b);--line:light-dark(#cfe3d2,#34463a);--wood:light-dark(#2c4636,#1d3427);--wood2:light-dark(#0c1210,#040705);--act:#12633a;--fill:light-dark(#12633a,#5fd08a);--red:light-dark(#0f5a34,#7fe0a0);--bad:light-dark(#b3241a,#ff9a8a);--star:light-dark(#c47000,#ffc24d)}
+:root[data-p=mar]{--act:#c42a1e;--fill:#c42a1e;--red:light-dark(#b3241a,#ff9a8a);--tt:var(--ink);--bg:light-dark(#a9d8ea,#07253a);--top:light-dark(#86c5de,#0c3350);--ink:light-dark(#07253a,#e2f4fb);--mute:light-dark(#2f566d,#9cc4d6);--sheet:light-dark(#fff,#123d5b);--line:light-dark(#c4dfea,#2a5a7a);--wood:light-dark(#123f5e,#031421);--wood2:light-dark(#07253a,#010a12)}
+:root[data-p=sol]{--act:#c42a1e;--fill:#c42a1e;--red:light-dark(#b3241a,#ff9a8a);--tt:var(--ink);--bg:light-dark(#ffd95c,#332400);--top:light-dark(#fbc72c,#443100);--ink:light-dark(#332400,#fff1c4);--mute:light-dark(#6a5110,#d9c07a);--sheet:light-dark(#fff,#4a3708);--line:light-dark(#eedfa9,#6e5520);--wood:light-dark(#6b3410,#1c0e02);--wood2:light-dark(#4a210a,#100700)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(32px,5vw,50px);overflow-wrap:anywhere}h2{font-size:27px}h3{font-size:19px;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:22px;background:none;padding:8px 18px;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--top);color:var(--tt)}header .in{padding-top:24px}
+.hd{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}.hd>div{display:flex;flex-wrap:wrap;gap:8px}
+.go{background:var(--act);color:#fff;font-weight:600}.ln{border:1.5px solid currentColor}
+nav{display:flex;overflow-x:auto;gap:4px;margin-top:18px;padding:3px 3px 0}nav button{flex:none;border-radius:12px 12px 0 0;font-weight:600;padding:10px 16px}nav [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:26px 40px}
+.case{background:var(--wood2);padding:14px 14px 0;border-radius:10px;box-shadow:0 10px 0 -4px #0002}.case h3{color:#eaf5ec;padding:4px 6px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.case h3 button{color:#eaf5ec;font:500 15px Figtree,sans-serif;padding:4px 8px}
+.shelf{display:flex;align-items:flex-end;gap:3px;height:212px;overflow-x:auto;overflow-y:hidden;padding:8px 6px 0;background:linear-gradient(#0000 60%,#0004);border-bottom:16px solid var(--wood);margin-bottom:14px;scrollbar-width:thin}
+.sp{flex:none;width:var(--w);height:var(--h);min-height:0;border-radius:4px 4px 1px 1px;padding:10px 0;background:linear-gradient(90deg,#fff3 0 3px,#0000 3px calc(100% - 5px),#0003 calc(100% - 5px)),var(--c);color:var(--t);writing-mode:vertical-rl;text-align:left;font:600 14px/1.15 Figtree,sans-serif;overflow:hidden;display:flex;align-items:center;transition:transform .15s}.sp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:100%;border-block:0}.sp:hover{transform:translateY(-8px)}.sp.lean{transform:rotate(5deg);transform-origin:bottom left;margin-inline:10px 14px}
+.void{color:#bcd3c1;align-self:center;padding:0 10px;max-width:46ch}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-block:14px 28px}
+.card{background:var(--sheet);border-radius:12px;padding:18px}.rd{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px}
+.cov{aspect-ratio:2/3;width:100%;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#0003 0 5px,#0000 5px),var(--c);color:var(--t);padding:12px 8px 8px 13px;display:flex;flex-direction:column;justify-content:space-between;font:400 14px/1.15 "Young Serif",serif;overflow:hidden;position:relative;text-align:left}.cov small{font:500 13px/1.15 Figtree,sans-serif}.cov span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;width:var(--p);background:var(--fill)}
+.mu{color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.top{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.push{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:16px;align-items:center;background:var(--act);color:#fff;border-radius:12px;padding:20px 22px;margin-bottom:26px}.push button{background:#fff;color:#0c1210;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid var(--line);background:var(--sheet);padding:6px 14px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 16px}.bk{border-radius:8px;padding:0;text-align:left;display:block;align-self:start}.bk b{display:block;margin-top:8px;line-height:1.25;overflow-wrap:anywhere}.bk .mu{font-size:14px;display:block}
+.st{position:relative;display:inline-block;font-size:20px;line-height:1;letter-spacing:2px;color:var(--line);white-space:nowrap}.st::before{content:"★★★★★"}.st i{position:absolute;inset:0 auto 0 0;width:var(--p);overflow:hidden;color:var(--star)}.st i::before{content:"★★★★★"}
+input:not([type=range],[type=checkbox],[type=file]),select,textarea{width:100%;min-height:46px;border:1.5px solid var(--mute);border-radius:8px;background:var(--sheet);padding:9px 12px;font-size:16px}textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.f .all{grid-column:1/-1}.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--act)}
+dialog{border:0;border-radius:14px;background:var(--sheet);color:var(--ink);width:min(680px,calc(100% - 20px));max-height:92dvh;padding:22px;overflow:auto}dialog::backdrop{background:#050806b8}
+.rate{position:relative;width:max-content}.rate .st{font-size:38px}.rate input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.rate:focus-within{outline:3px solid var(--red);border-radius:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.clock{width:min(250px,80%);aspect-ratio:1;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:radial-gradient(var(--sheet) 0 61%,#0000 62%),conic-gradient(var(--fill) var(--p),var(--line) 0);font:400 48px "Young Serif",serif}
+.pick{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.q{border-top:1.5px solid var(--line);padding:16px 0}.q p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}.q.c p{font:400 21px/1.35 "Young Serif",serif}.q button{padding:4px 0;color:var(--red);min-height:36px;text-align:left}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:20px}.big b{display:block;font:400 46px/1.05 "Young Serif",serif}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:190px;align-items:end;text-align:center;font-size:14px}.mo div{display:grid;grid-template-rows:1fr auto;height:100%;align-items:end}.mo i{display:block;background:var(--fill);border-radius:4px 4px 0 0;height:var(--p);font-style:normal;min-height:2px}
+.hb{display:grid;grid-template-columns:minmax(80px,1fr) 2fr 28px;gap:10px;align-items:center;margin-top:10px}.hb .bar{margin:0}
+.res button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;width:100%;text-align:left;border-radius:8px;border-top:1px solid var(--line);align-items:center;padding:8px 4px}.res img,.res i{width:44px;height:64px;object-fit:cover;background:var(--line);border-radius:3px}
+.demo{background:var(--ink);color:var(--bg);padding:8px 0}.demo .in{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+footer{padding-block:0 34px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+@media(max-width:720px){.two,.push{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{grid-template-columns:96px minmax(0,1fr)}.mo{font-size:13px;gap:3px}dialog{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="demo" id="demo" hidden><div class="in"><span>Estás viendo libros de ejemplo. Nada de esto se guarda.</span><button class="ln" data-a="demoOff">Quitar ejemplos</button></div></div>
+<header><div class="in"><div class="hd"><h1 id="ttl">La estantería de Iris</h1><div><button class="go" data-a="add">Añadir libro</button><button class="ln" data-a="set">Ajustes</button><!--CUENTA--></div></div><nav id="nav" aria-label="Secciones"></nav></div></header>
+<main class="in" id="m"></main>
+<footer class="in"><span id="sync"></span><span id="msg" role="status"></span></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+{
+/*APP*/
+}
+</script></body></html>
