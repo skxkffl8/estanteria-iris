@@ -172,7 +172,7 @@ function ano(){const B=books(),Y=[...new Set([String(new Date().getFullYear()),.
 let F=null; // {id,x}
 const GEN=['Novela','Romance','Fantasía','Ciencia ficción','Misterio','Thriller','Terror','Histórica','Clásico','Juvenil','Poesía','Cómic y manga','Ensayo','Biografía','Autoayuda'];
 function ficha(id,over){const b=id?get(id):null;F={id:id||'',x:{ti:'',au:'',st:'tbr',mo:[],...b,...over}};if(id&&!b)return;drawF();if(!dlg.open)dlg.showModal();$(over?.st==='read'?'f-ra':'f-ti')?.focus()}
-function drawF(){const x=F.x,I=(k,t,a='')=>`<label>${t}<input id="f-${k}" value="${esc(x[k]??'')}" ${a}></label>`;
+function drawF(){const x=F.x,I=(k,t,a='')=>`<label>${t}<input id="f-${k}" value="${esc(x[k]||'')}" ${a}></label>`;
   dlg.innerHTML=`<form id="ff" autocomplete="off"><div class="top"><h2 id="dt">${F.id?'Ficha del libro':'Añadir un libro'}</h2><button type="button" data-a="close">Cerrar</button></div>
   ${!F.id&&WEB?`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><input id="bq" type="search" placeholder="Busca por título o autora" aria-label="Buscar en internet"><button type="button" class="go" data-a="find">Buscar</button></div><div class="res" id="rs" aria-live="polite"></div><p class="mu" style="margin:8px 0 14px">O escríbelo a mano:</p>`:''}
   <div class="f">${I('ti','Título','required maxlength="300"')}${I('au','Autora o autor','maxlength="200"')}<div class="all chips" role="group" aria-label="Estado">${Object.keys(ST).map(k=>`<button type="button" data-st="${k}" aria-pressed="${x.st===k}">${ST[k]}</button>`).join('')}</div>
